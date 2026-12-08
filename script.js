@@ -217,6 +217,7 @@
     e.preventDefault();
     if (!c.appsScriptUrl) { status.textContent = "Konfirmasi belum dapat dikirim saat ini."; return; }
     const data = Object.fromEntries(new FormData(form).entries());
+    data.guests = $("guestCount").value;
     status.textContent = "Mengirim konfirmasi...";
     submitButton.disabled = true;
     rsvpLoading.showModal();
