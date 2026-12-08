@@ -1,0 +1,204 @@
+body:not(.opened) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.invitation-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(73, 105, 83, .35), transparent 58%),
+    linear-gradient(145deg, #193b32, #122d27);
+  color: #f3ecdf;
+  transition: transform .85s cubic-bezier(.22, .61, .36, 1) .72s;
+}
+
+.invitation-gate[hidden] {
+  display: none;
+}
+
+.gate-frame {
+  position: absolute;
+  inset: clamp(14px, 3vw, 30px);
+  border: 1px solid rgba(211, 193, 162, .46);
+  pointer-events: none;
+}
+
+.gate-frame::before,
+.gate-frame::after {
+  position: absolute;
+  left: 50%;
+  width: 52px;
+  height: 1px;
+  background: #c6a879;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.gate-frame::before { top: -1px; }
+.gate-frame::after { bottom: -1px; }
+
+.gate-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(100% - 44px, 460px);
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gate-eyebrow {
+  margin: 0 0 14px;
+}
+
+.gate-monogram {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #f3ecdf;
+  font: 400 clamp(58px, 12vw, 82px)/.95 "Lora", serif;
+}
+
+.gate-monogram i {
+  color: #c6a879;
+  font-size: .62em;
+}
+
+.gate-title {
+  margin: 12px 0 3px;
+  color: #d3c1a2;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .3em;
+}
+
+.gate-open-button {
+  display: inline-flex;
+  min-width: 190px;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 0;
+  margin-top: 26px;
+  padding: 16px 23px;
+  background: #eee5d5;
+  color: #20382f;
+  cursor: pointer;
+  font: 600 9px "Manrope", sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  overflow: hidden;
+  position: relative;
+  animation: gateButtonPulse 2.4s ease-in-out infinite;
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.gate-open-button:hover {
+  background: #d6c29e;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(8, 24, 19, .25);
+}
+
+.gate-open-button::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, .48) 50%, transparent 75%);
+  content: "";
+  transform: translateX(-130%);
+  animation: gateButtonShine 2.8s ease-in-out infinite;
+}
+
+.gate-open-button .ui-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: gateArrowNudge 1.6s ease-in-out infinite;
+}
+
+.gate-open-button:focus-visible {
+  outline: 2px solid #d3c1a2;
+  outline-offset: 4px;
+}
+
+.gate-hint {
+  margin: 14px 0 0;
+  color: #c5c8bd;
+  font-size: 8px;
+  letter-spacing: .16em;
+}
+
+.invitation-gate.is-opening {
+  transform: translateY(-100%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+body:not(.opened) .cover-content {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: none;
+  transition: opacity .9s ease .4s, transform .9s cubic-bezier(.2, .75, .25, 1) .4s;
+}
+
+body.opening-invitation .cover-content,
+body.opened .cover-content {
+  opacity: 1;
+  transform: none;
+}
+
+body.opened .cover-content {
+  animation: none;
+  transition: none;
+}
+
+body.opened .cover {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+}
+
+@media (max-width: 420px) {
+  .gate-content { width: calc(100% - 56px); }
+}
+
+@keyframes gateButtonPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(238, 229, 213, .28); }
+  50% { box-shadow: 0 0 0 9px rgba(238, 229, 213, 0); }
+}
+
+@keyframes gateButtonShine {
+  0%, 35% { transform: translateX(-130%); }
+  65%, 100% { transform: translateX(130%); }
+}
+
+@keyframes gateArrowNudge {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invitation-gate {
+    transition-duration: .3s;
+    transition-delay: 0s;
+  }
+
+  .gate-open-button,
+  .gate-open-button::before,
+  .gate-open-button .ui-icon {
+    animation: none;
+  }
+
+  body:not(.opened) .cover-content {
+    transition-duration: .3s;
+    transition-delay: 0s;
+  }
+}
