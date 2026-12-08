@@ -20,8 +20,11 @@ function getSheet_() {
 }
 
 function doPost(e) {
+  const nonce = String(e && e.parameter && e.parameter.nonce || "");
   try {
-    const data = JSON.parse(e.postData.contents || "{}");
+    let data = e && e.parameter ? e.parameter : {};
+    const body = e && e.postData && e.postData.contents || "";
+    if (body.trim().startsWith("{")) data = JSON.parse(body);
     const name = String(data.name || "").trim().slice(0, 100);
     const attendance = String(data.attendance || "").trim();
     const guests = Math.max(1, Math.min(4, Number(data.guests) || 1));
@@ -31,9 +34,9 @@ function doPost(e) {
     }
     const sheet = getSheet_();
     sheet.appendRow([new Date(), name, attendance, attendance === "Hadir" ? guests : 0, message]);
-    return json_({ ok: true });
+    return postMessage_({ ok: true, nonce });
   } catch (err) {
-    return json_({ ok: false, error: err.message });
+    return postMessage_({ ok: false, error: err.message, nonce });
   }
 }
 
@@ -66,6 +69,12 @@ function doGet(e) {
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+function postMessage_(result) {
+  const payload = JSON.stringify({ type: "rsvp-result", ...result }).replace(/</g, "\\u003c");
+  return HtmlService.createHtmlOutput(`<script>window.parent.postMessage(${payload}, "*");</script>`)
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 function setupSheet() {
