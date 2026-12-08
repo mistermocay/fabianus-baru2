@@ -45,9 +45,21 @@ function doGet(e) {
     const wishes = rows.slice(1).filter(r => r[4]).map(r => ({
       name: String(r[1]), message: String(r[4]), timestamp: r[0]
     }));
-    return json_({ ok: true, wishes: wishes.slice(-100) });
+    const result = { ok: true, wishes: wishes.slice(-100) };
+    const callback = String(e.parameter.callback || "");
+    if (/^[A-Za-z_$][0-9A-Za-z_$]*$/.test(callback)) {
+      return ContentService.createTextOutput(`${callback}(${JSON.stringify(result)});`)
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+    return json_(result);
   } catch (err) {
-    return json_({ ok: false, error: err.message, wishes: [] });
+    const result = { ok: false, error: err.message, wishes: [] };
+    const callback = String(e.parameter.callback || "");
+    if (/^[A-Za-z_$][0-9A-Za-z_$]*$/.test(callback)) {
+      return ContentService.createTextOutput(`${callback}(${JSON.stringify(result)});`)
+        .setMimeType(ContentService.MimeType.JAVASCRIPT);
+    }
+    return json_(result);
   }
 }
 
