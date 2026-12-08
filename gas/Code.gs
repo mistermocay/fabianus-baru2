@@ -73,7 +73,7 @@ function json_(obj) {
 
 function postMessage_(result) {
   const payload = JSON.stringify({ type: "rsvp-result", ...result }).replace(/</g, "\\u003c");
-  return HtmlService.createHtmlOutput(`<script>window.parent.postMessage(${payload}, "*");</script>`)
+  return HtmlService.createHtmlOutput(`<script>window.top.postMessage(${payload}, "*");</script>`)
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
