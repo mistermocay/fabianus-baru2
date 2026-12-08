@@ -27,13 +27,16 @@ function doPost(e) {
     if (body.trim().startsWith("{")) data = JSON.parse(body);
     const name = String(data.name || "").trim().slice(0, 100);
     const attendance = String(data.attendance || "").trim();
-    const guests = Math.max(1, Math.min(4, Number(data.guests) || 1));
+    const guests = attendance === "Hadir" ? Number(data.guests) : 0;
     const message = String(data.message || "").trim().slice(0, 500);
     if (!name || !["Hadir", "Tidak Hadir"].includes(attendance)) {
       throw new Error("Nama dan konfirmasi kehadiran wajib diisi.");
     }
+    if (attendance === "Hadir" && (!Number.isInteger(guests) || guests < 1 || guests > 4)) {
+      throw new Error("Jumlah tamu harus dipilih antara 1 dan 4 orang.");
+    }
     const sheet = getSheet_();
-    sheet.appendRow([new Date(), name, attendance, attendance === "Hadir" ? guests : 0, message]);
+    sheet.appendRow([new Date(), name, attendance, guests, message]);
     return postMessage_({ ok: true, nonce });
   } catch (err) {
     return postMessage_({ ok: false, error: err.message, nonce });
