@@ -36,5 +36,5 @@ window.WEDDING_CONFIG = {
   giftAddress: "",
 
   // Tempel URL Web App Google Apps Script setelah deployment.
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbydPBcSZcviuli8zO8XbknFsLhBPAPSUNYspOHC17zdA7rPOWnz8KbrgPeyvGygjOsv0w/exec"
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxOdNdfHlH-rnveWUnDnCUSf8jH5cjpGhZuSSy71NaoCiNk_FE03B7eqnPhZNAaTluTgQ/exec"
 };
