@@ -142,6 +142,11 @@
 
   const form = $("rsvpForm"), status = $("formStatus"), wishes = $("wishesList");
   const rsvpLoading = $("rsvpLoading"), submitButton = form.querySelector('button[type="submit"]');
+  const rsvpFrame = document.createElement("iframe");
+  rsvpFrame.name = `rsvpResponse_${Date.now()}`;
+  rsvpFrame.hidden = true;
+  rsvpFrame.title = "Hasil pengiriman RSVP";
+  document.body.append(rsvpFrame);
   const renderWishes = (items) => {
     wishes.innerHTML = "";
     if (!items || !items.length) return;
@@ -173,6 +178,42 @@
   }
   loadWishes(); if (c.appsScriptUrl) setInterval(loadWishes, 20000);
 
+  function submitRsvp(data) {
+    const nonce = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const requestForm = document.createElement("form");
+    requestForm.method = "POST";
+    requestForm.action = c.appsScriptUrl;
+    requestForm.target = rsvpFrame.name;
+    requestForm.hidden = true;
+    Object.entries({ ...data, nonce }).forEach(([name, value]) => {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      input.value = String(value);
+      requestForm.append(input);
+    });
+    document.body.append(requestForm);
+
+    return new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => finish(new Error("Apps Script tidak merespons. Verifikasi deployment dan izin akses.")), 20000);
+      const onMessage = event => {
+        if (event.source !== rsvpFrame.contentWindow) return;
+        const result = event.data;
+        if (!result || result.type !== "rsvp-result" || result.nonce !== nonce) return;
+        finish(result.ok ? null : new Error(result.error || "Apps Script gagal menyimpan konfirmasi."), result);
+      };
+      const finish = (error, result) => {
+        clearTimeout(timeout);
+        window.removeEventListener("message", onMessage);
+        requestForm.remove();
+        if (error) reject(error);
+        else resolve(result);
+      };
+      window.addEventListener("message", onMessage);
+      requestForm.submit();
+    });
+  }
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (!c.appsScriptUrl) { status.textContent = "Konfirmasi belum dapat dikirim saat ini."; return; }
@@ -181,16 +222,12 @@
     submitButton.disabled = true;
     rsvpLoading.showModal();
     try {
-      await fetch(c.appsScriptUrl, {
-        method: "POST",
-        mode: "no-cors",
-        body: JSON.stringify({ ...data, createdAt: new Date().toISOString() })
-      });
-      status.textContent = "Permintaan konfirmasi telah dikirim. Browser tidak dapat memverifikasi penyimpanan melalui Apps Script.";
+      await submitRsvp({ ...data, createdAt: new Date().toISOString() });
+      status.textContent = "Terima kasih! Konfirmasi dan ucapan Anda berhasil disimpan.";
       form.reset();
       loadWishes();
-    } catch {
-      status.textContent = "Belum berhasil mengirim. Periksa koneksi internet atau URL deployment Apps Script.";
+    } catch (error) {
+      status.textContent = `Gagal menyimpan konfirmasi: ${error.message}`;
     } finally {
       rsvpLoading.close();
       submitButton.disabled = false;
