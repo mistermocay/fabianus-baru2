@@ -155,10 +155,21 @@
   };
   async function loadWishes() {
     if (!c.appsScriptUrl) return;
-    try {
-      const res = await fetch(`${c.appsScriptUrl}?action=wishes`, { cache: "no-store" });
-      const data = await res.json(); if (data.ok) renderWishes(data.wishes || []);
-    } catch {}
+    const callbackName = `weddingWishes_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const script = document.createElement("script");
+    const timeout = setTimeout(() => cleanup(), 10000);
+    const cleanup = () => {
+      clearTimeout(timeout);
+      delete window[callbackName];
+      script.remove();
+    };
+    window[callbackName] = data => {
+      cleanup();
+      if (data.ok) renderWishes(data.wishes || []);
+    };
+    script.onerror = cleanup;
+    script.src = `${c.appsScriptUrl}?action=wishes&callback=${callbackName}`;
+    document.head.append(script);
   }
   loadWishes(); if (c.appsScriptUrl) setInterval(loadWishes, 20000);
 
@@ -170,13 +181,16 @@
     submitButton.disabled = true;
     rsvpLoading.showModal();
     try {
-      const response = await fetch(c.appsScriptUrl, { method: "POST", body: JSON.stringify({ ...data, createdAt: new Date().toISOString() }) });
-      const result = await response.json();
-      if (!result.ok) throw new Error(result.error || "Gagal mengirim");
-      status.textContent = "Terima kasih! Konfirmasi dan ucapan Anda berhasil dikirim.";
-      form.reset(); await loadWishes();
+      await fetch(c.appsScriptUrl, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify({ ...data, createdAt: new Date().toISOString() })
+      });
+      status.textContent = "Permintaan konfirmasi telah dikirim. Browser tidak dapat memverifikasi penyimpanan melalui Apps Script.";
+      form.reset();
+      loadWishes();
     } catch {
-      status.textContent = "Belum berhasil mengirim. Periksa koneksi atau konfigurasi Apps Script.";
+      status.textContent = "Belum berhasil mengirim. Periksa koneksi internet atau URL deployment Apps Script.";
     } finally {
       rsvpLoading.close();
       submitButton.disabled = false;
