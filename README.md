@@ -46,7 +46,7 @@ Foto galeri final belum disertakan karena PDF menyebutkan Fabi akan memilih foto
 
 **Catatan keamanan:** Web app menerima kiriman publik karena formulir memang untuk tamu. Jangan simpan data sensitif selain informasi RSVP. Uji kirim data percobaan sebelum menyebarkan tautan undangan.
 
-Apps Script tidak mengizinkan pembacaan `fetch` lintas-domain dari browser. Situs memakai JSONP untuk memuat ucapan dan permintaan `no-cors` untuk mengirim RSVP. Karena respons pengiriman bersifat opaque, browser hanya dapat menyatakan permintaan terkirim dan tidak dapat memastikan apakah data benar-benar tersimpan; periksa Google Sheets saat pengujian.
+Apps Script tidak mengizinkan pembacaan `fetch` lintas-domain dari browser. Situs memakai JSONP untuk memuat ucapan dan form POST ke iframe tersembunyi untuk mengirim RSVP serta menerima hasil penyimpanan melalui `postMessage`.
 
 ## 4. Jalankan lokal
 Buka folder dengan VS Code, lalu jalankan Live Server. Form RSVP baru bisa tersimpan setelah URL Apps Script diisi. Google Calendar dan Maps memakai tautan langsung.
