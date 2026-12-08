@@ -179,7 +179,7 @@
   loadWishes(); if (c.appsScriptUrl) setInterval(loadWishes, 20000);
 
   function submitRsvp(data) {
-    const nonce = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+    const nonce = Array.from(crypto.getRandomValues(new Uint32Array(4)), value => value.toString(16)).join("");
     const requestForm = document.createElement("form");
     requestForm.method = "POST";
     requestForm.action = c.appsScriptUrl;
@@ -197,7 +197,6 @@
     return new Promise((resolve, reject) => {
       const timeout = setTimeout(() => finish(new Error("Apps Script tidak merespons. Verifikasi deployment dan izin akses.")), 20000);
       const onMessage = event => {
-        if (event.source !== rsvpFrame.contentWindow) return;
         const result = event.data;
         if (!result || result.type !== "rsvp-result" || result.nonce !== nonce) return;
         finish(result.ok ? null : new Error(result.error || "Apps Script gagal menyimpan konfirmasi."), result);
