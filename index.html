@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17372f">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Undangan pernikahan Fabi & Oca — 30 Desember 2026, Surakarta.">
+  <title>Fabi & Oca — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rsvp-loading.css">
+  <link rel="stylesheet" href="invitation-gate.css">
+  <link rel="stylesheet" href="design-polish.css">
+  <style>
+    .gallery-grid img { cursor: zoom-in; transition: filter .25s, transform .25s; }
+    .gallery-grid img:hover { filter: brightness(.92); }
+    main > section:not(.cover) img:not([alt=""]):not(.gallery-lightbox-image) { cursor: zoom-in; transition: filter .25s, transform .25s; }
+    main > section:not(.cover) img:not([alt=""]):not(.gallery-lightbox-image):hover { filter: brightness(.92); }
+    .gallery-lightbox { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(10, 24, 20, .96); color: #fff; }
+    .gallery-lightbox::backdrop { background: rgba(10, 24, 20, .96); }
+    .gallery-lightbox-content { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+    .gallery-lightbox-image { max-width: calc(100vw - 140px); max-height: calc(100dvh - 90px); width: auto; height: auto; object-fit: contain; }
+    .gallery-lightbox-close, .gallery-lightbox-prev, .gallery-lightbox-next { position: absolute; z-index: 2; border: 1px solid rgba(255,255,255,.35); background: rgba(20,40,33,.75); color: #fff; cursor: pointer; backdrop-filter: blur(8px); }
+    .gallery-lightbox-close { top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; font-size: 24px; }
+    .gallery-lightbox-prev, .gallery-lightbox-next { top: 50%; width: 48px; height: 48px; border-radius: 50%; font-size: 28px; transform: translateY(-50%); }
+    .gallery-lightbox-prev { left: 24px; }
+    .gallery-lightbox-next { right: 24px; }
+    .gallery-lightbox-counter { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: .15em; color: #ddd4c4; }
+    .event-details .event-date {
+      color: #5d695e;
+      font-size: clamp(13px, 1.15vw, 15px);
+      letter-spacing: .1em;
+      line-height: 1.5;
+    }
+    .event-details p.event-time {
+      color: #8c714b;
+      font: 500 clamp(20px, 2vw, 24px)/1.2 "Lora", serif;
+      margin: 0 0 16px;
+    }
+    @media (max-width: 700px) {
+      .gallery-lightbox-image { max-width: calc(100vw - 24px); max-height: calc(100dvh - 130px); }
+      .gallery-lightbox-prev, .gallery-lightbox-next { top: auto; bottom: 18px; width: 44px; height: 44px; transform: none; }
+      .gallery-lightbox-prev { left: 20px; }
+      .gallery-lightbox-next { right: 20px; }
+      .gallery-lightbox-counter { bottom: 32px; }
+    }
+    .story-section-alt,
+    .story-section-reverse { background: #17372f; }
+    .story-section-reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+      align-items: center;
+      gap: clamp(32px, 7vw, 96px);
+      min-height: 0;
+      padding: clamp(50px, 7vw, 90px) max(7vw, 22px);
+    }
+    .story-section-reverse .story-copy {
+      order: 1;
+      padding: 0;
+      max-width: 560px;
+      justify-self: end;
+    }
+    .story-section-reverse .story-copy h2 {
+      margin-bottom: 28px;
+    }
+    .story-section-reverse .story-copy p:last-child {
+      font-size: 13px;
+      line-height: 2.1;
+    }
+    .story-section-reverse .story-photo {
+      order: 2;
+      position: relative;
+      width: 100%;
+      min-height: 0;
+      aspect-ratio: 4 / 5;
+      padding: 10px;
+      border: 1px solid rgba(211, 193, 162, .62);
+      background: transparent;
+    }
+    .story-section-reverse .story-photo img {
+      display: block;
+      height: 100%;
+      min-height: 0;
+      object-position: 20% center;
+    }
+    @media (max-width: 700px) {
+      .story-section-reverse { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+      .story-section-reverse .story-copy { order: 2; padding: 55px 28px 70px; }
+      .story-section-reverse .story-copy p:last-child { font-size: 12px; line-height: 2; }
+      .story-section-reverse .story-photo { order: 1; width: min(100% - 56px, 350px); height: auto; margin: 40px auto 0; }
+    }
+  </style>
+</head>
+<body>
+  <section class="invitation-gate" id="invitationGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-frame" aria-hidden="true"></div>
+    <div class="gate-content">
+      <p class="eyebrow light gate-eyebrow">YOU ARE INVITED</p>
+      <div class="gate-monogram" aria-hidden="true">F <i>&amp;</i> O</div>
+      <p class="gate-title" id="gateTitle">THE WEDDING OF</p>
+      <button class="gate-open-button" id="openInvitation" type="button">Buka Undangan <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button>
+      <p class="gate-hint">Sentuh untuk membuka undangan</p>
+    </div>
+  </section>
+
+  <main id="invitationMain">
+    <section class="cover" id="home">
+      <div class="cover-image"></div>
+      <div class="cover-shade"></div>
+      <div class="cover-content">
+        <p class="eyebrow light">THE WEDDING OF</p>
+        <h1><span id="coverGroom">Fabi</span><em>&</em><span id="coverBride">Oca</span></h1>
+        <p class="cover-date">Surakarta . 30.12.2026 & 02.01.2027</p>
+        <div class="invite-to">Kepada Bapak/Ibu/Saudara/i</div>
+        <div class="guest-name" id="guestName">Tamu Undangan</div>
+        <p class="cover-note">Dengan penuh rasa syukur, kami mengundang Anda<br>untuk menjadi bagian dari hari bahagia kami.</p>
+      </div>
+      <div class="cover-bottom">SCROLL TO EXPLORE <svg class="ui-icon scroll-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"></path></svg></div>
+    </section>
+
+    <nav class="floating-nav" aria-label="Navigasi">
+      <a href="#couple">Couple</a><a href="#event">Event</a><a href="#gallery">Gallery</a><a href="#rsvp">RSVP</a>
+    </nav>
+
+    <section class="intro section-pad reveal" id="couple">
+      <p class="eyebrow">A CELEBRATION OF LOVE</p>
+      <h2>Two souls, <i>one story.</i></h2>
+      <p class="intro-copy">“Hendaklah kamu selalu rendah hati, lemah lembut, dan sabar. Tunjukkan kasihmu dalam saling membantu. Dan berusahalah memelihara kesatuan Roh oleh ikatan damai sejahtera”</p>
+      <p class="verse">— Efesus 4: 2-3</p>
+      <div class="couple-grid">
+        <article class="person">
+          <div class="portrait portrait-groom"><img src="assets/groom.jpg" alt="Foto mempelai pria" onerror="this.style.display='none'"></div>
+          <p class="person-role">THE GROOM</p><h3 id="groomName">Fabiamus Silitan Simbarja</h3>
+          <p class="parent-line">Putra pertama<br><span id="groomParents">Bapak Petrus Sugiri Susila Simbarja</span></p>
+        </article>
+        <div class="ampersand">&</div>
+        <article class="person">
+          <div class="portrait portrait-bride"><img src="assets/bride.jpg" alt="Foto mempelai wanita" onerror="this.style.display='none'"></div>
+          <p class="person-role">THE BRIDE</p><h3 id="brideName">Odelia Ocarina Oktoberlian</h3>
+          <p class="parent-line">Putri pertama<br><span id="brideParents">Bapak Philippus Benetius Dwi Harsono</span></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="countdown-section section-pad reveal">
+      <p class="eyebrow light">SAVE THE DATE</p><h2 class="light-heading">Counting the days</h2>
+      <div class="countdown" id="countdown">
+        <div><strong id="days">000</strong><span>DAYS</span></div><b>:</b>
+        <div><strong id="hours">00</strong><span>HOURS</span></div><b>:</b>
+        <div><strong id="minutes">00</strong><span>MINUTES</span></div><b>:</b>
+        <div><strong id="seconds">00</strong><span>SECONDS</span></div>
+      </div>
+      <div class="calendar-links">
+        <a class="date-link" id="calendarLink" href="#" target="_blank" rel="noopener">Simpan Holy Matrimony ke Google Calendar <svg class="ui-icon external-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"></path><path d="m20 4-9 9"></path><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"></path></svg></a>
+        <a class="date-link" id="receptionCalendarLink" href="#" target="_blank" rel="noopener">Simpan Ngunduh Mantu ke Google Calendar <svg class="ui-icon external-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"></path><path d="m20 4-9 9"></path><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"></path></svg></a>
+      </div>
+    </section>
+
+    <section class="event section-pad reveal" id="event">
+      <p class="eyebrow">JOIN OUR CELEBRATION</p><h2>The Wedding <i>Day</i></h2>
+      <div class="event-card">
+        <div class="event-photo"><img src="assets/event.jpg" alt="Foto suasana pernikahan" onerror="this.style.display='none'"></div>
+        <div class="event-details">
+          <p class="eyebrow event-date">RABU · 30 DESEMBER 2026</p>
+          <div class="event-item">
+            <p class="event-number">01</p>
+            <h3>Holy Matrimony</h3>
+            <p class="event-time" id="ceremonyTime">10.00 WIB</p>
+            <h4 id="ceremonyVenue">Gereja St. Antonius Padua, Purbayan Surakarta</h4>
+            <p id="ceremonyAddress">Jl. Arifin No.1, Kp. Baru, Kec. Ps. Kliwon, Kota Surakarta, Jawa Tengah 57111</p>
+            <a class="text-link location-link" id="ceremonyMaps" href="#" target="_blank" rel="noopener"><svg class="location-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Lihat Lokasi</span><span class="location-service">Google Maps <svg class="ui-icon external-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"></path><path d="m20 4-9 9"></path><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"></path></svg></span></a>
+          </div>
+          <div class="thin-line"></div>
+          <div class="event-item">
+            <p class="event-number">02</p>
+            <p class="eyebrow event-date" id="receptionDate">SABTU · 2 JANUARI 2027</p>
+            <h3>Ngunduh Mantu</h3>
+            <p class="event-time" id="receptionTime">10.00 WIB</p>
+            <h4 id="receptionVenue">Graha Manunggal Karya Desa Tlobong</h4>
+            <p id="receptionAddress">Jl. Raya Delanggu - Juwiring, Saidan, Tlobong, Kec. Delanggu, Kabupaten Klaten, Jawa Tengah 57471</p>
+            <a class="text-link location-link" id="receptionMaps" href="#" target="_blank" rel="noopener"><svg class="location-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>Lihat Lokasi</span><span class="location-service">Google Maps <svg class="ui-icon external-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6"></path><path d="m20 4-9 9"></path><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"></path></svg></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section reveal">
+      <div class="story-photo"><img src="assets/story.jpg" alt="Foto prewedding" onerror="this.style.display='none'"></div>
+      <div class="story-copy"><p class="eyebrow light">A LITTLE STORY</p><h2 class="light-heading">Berawal dari sebuah cerita.</h2><p>Tidak ada yang benar-benar direncanakan dari awal, semua berjalan mengalir begitu saja. Berawal dari pertemuan secara online yang sederhana, saling menyapa tanpa ekspektasi, lalu perlahan menemukan kenyamanan dalam percakapan kecil yang terus berlanjut.</p></div>
+    </section>
+
+    <section class="story-section story-section-alt reveal">
+      <div class="story-photo"><img src="assets/Love Story 1.jpg" alt="Love story pertama" onerror="this.style.display='none'"></div>
+      <div class="story-copy">
+        <p class="eyebrow light">THE JOURNEY</p>
+        <h2 class="light-heading">Hari demi hari.</h2>
+        <p>Hari demi hari kita jalani dan tanpa sadar menjadi momen yang paling ditunggu. Tawa-tawa ringan berubah menjadi rasa yang lebih dalam. Dari yang biasa menjadi sesuatu yang tidak dapat diabaikan. Namun, perjalanan ini bukan tanpa ujian: jarak yang memisahkan, ego yang harus diredam, dan saat semuanya terasa tidak pasti, mempertanyakan apakah semua ini layak untuk diperjuangkan.</p>
+      </div>
+    </section>
+
+    <section class="story-section story-section-reverse reveal">
+      <div class="story-copy">
+        <p class="eyebrow light">GROWING TOGETHER</p>
+        <h2 class="light-heading">Rumahku.</h2>
+        <p>Bagaikan dua mata pisau yang saling mengasah satu sama lain, kami belajar menerima kekurangan, menguatkan saat rapuh, tumbuh dalam setiap proses, dan tidak berhenti untuk berjuang. Dari pertemuan sederhana, melewati keraguan, hingga akhirnya yakin untuk melangkah bersama. Karena cinta bukan tentang yang paling mudah, tetapi tentang siapa yang tetap bertahan sampai akhir. Sejatinya, rumah bukanlah sebuah tempat, melainkan seseorang yang akan selalu kita pilih untuk pulang.</p>
+      </div>
+      <div class="story-photo"><img src="assets/Love story 2.JPG" alt="Love story kedua" onerror="this.style.display='none'"></div>
+    </section>
+
+    <section class="gallery section-pad reveal" id="gallery">
+      <p class="eyebrow">CAPTURED MOMENTS</p><h2>Wedding <i>Gallery</i></h2>
+      <p class="section-subtitle">Potongan cerita yang ingin kami kenang selamanya.</p>
+      <div class="gallery-grid">
+        <img src="assets/KOM00067.jpg" alt="Wedding gallery - KOM00067" onerror="this.style.display='none'">
+        <img src="assets/DSC08405(2).png" alt="Wedding gallery - DSC08405" onerror="this.style.display='none'">
+        <img src="assets/DSC08082(2).png" alt="Wedding gallery - DSC08082" onerror="this.style.display='none'">
+        <img src="assets/KOM00102.jpg" alt="Wedding gallery - KOM00102" onerror="this.style.display='none'">
+        <img src="assets/gallery-7.png" alt="Wedding gallery 7" onerror="this.style.display='none'">
+        <img src="assets/KOM00212.JPG" alt="Wedding gallery - KOM00212" onerror="this.style.display='none'">
+        <img src="assets/KOM00215.JPG" alt="Wedding gallery - KOM00215" onerror="this.style.display='none'">
+        <img src="assets/Bekgrawn Merah 1.jpg" alt="Wedding gallery - Bekgrawn Merah 1" onerror="this.style.display='none'">
+        <img src="assets/Bekgrawn Merah 2.jpg" alt="Wedding gallery - Bekgrawn Merah 2" onerror="this.style.display='none'">
+        <img src="assets/gallery-5.jpg" alt="Wedding gallery 5" onerror="this.style.display='none'">
+      </div>
+    </section>
+
+  <dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Tampilan foto wedding gallery">
+    <div class="gallery-lightbox-content">
+      <button class="gallery-lightbox-close" type="button" aria-label="Tutup foto"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12"></path><path d="M18 6 6 18"></path></svg></button>
+      <button class="gallery-lightbox-prev" type="button" aria-label="Foto sebelumnya"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"></path></svg></button>
+      <img class="gallery-lightbox-image" id="galleryLightboxImage" src="" alt="">
+      <button class="gallery-lightbox-next" type="button" aria-label="Foto berikutnya"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"></path></svg></button>
+      <p class="gallery-lightbox-counter" id="galleryLightboxCounter"></p>
+    </div>
+  </dialog>
+
+    <section class="gift-section section-pad reveal" id="gift">
+      <p class="eyebrow light">A TOKEN OF LOVE</p><h2 class="light-heading">Wanna give us<br><i>some gifts?</i></h2>
+      <p class="gift-copy">Doa dan kehadiran Anda merupakan hadiah terindah bagi kami. Namun, apabila ingin mengirimkan tanda kasih, dapat melalui informasi berikut.</p>
+      <div class="gift-cards">
+        <div class="gift-card">
+          <p class="eyebrow">BANK TRANSFER</p><h3>BCA</h3><strong>8175324280</strong><span>a.n. Ocarina Oktoberlian</span>
+          <button class="copy-button" data-copy="8175324280">Salin Nomor Rekening</button>
+        </div>
+        <div class="gift-card">
+          <p class="eyebrow">BANK TRANSFER</p><h3>BRI</h3><strong>302201040689530</strong><span>a.n. Fabianus Siltian Simbarja</span>
+          <button class="copy-button" data-copy="302201040689530">Salin Nomor Rekening</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="rsvp section-pad reveal" id="rsvp">
+      <p class="eyebrow">KINDLY RESPOND</p><h2>RSVP & <i>Wishes</i></h2>
+      <p class="section-subtitle">Merupakan suatu kehormatan bagi kami apabila Anda berkenan hadir.</p>
+      <form id="rsvpForm">
+        <label>Nama lengkap<input name="name" type="text" placeholder="Nama Anda" required maxlength="100"></label>
+        <label>Konfirmasi kehadiran<select name="attendance" required><option value="">Pilih konfirmasi</option><option value="Hadir">Hadir</option><option value="Tidak Hadir">Tidak Hadir</option></select></label>
+        <label>Jumlah tamu yang hadir<select name="guests" id="guestCount"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option></select></label>
+        <label>Ucapan & doa<textarea name="message" rows="4" placeholder="Tuliskan ucapan dan doa terbaik..." maxlength="500"></textarea></label>
+        <button class="button button-dark" type="submit">Kirim Konfirmasi <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button>
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
+      </form>
+      <div class="wishes"><p class="eyebrow">FROM THE HEART</p><h3>Wedding Wishes</h3><div id="wishesList" class="wishes-list"></div></div>
+    </section>
+
+    <footer class="closing">
+      <p class="eyebrow light">WITH LOVE</p><h2>Fabi <i>&</i> Oca</h2>      <p>30 . 12 . 2026 · 02 . 01 . 2027 · SURAKARTA / KLATEN</p><div class="footer-rule"></div><small>Terima kasih atas doa dan kehadiran Anda.</small>
+    </footer>
+  </main>
+
+  <dialog class="rsvp-loading" id="rsvpLoading" aria-labelledby="rsvpLoadingTitle" aria-describedby="rsvpLoadingDescription">
+    <div class="rsvp-loading-content">
+      <div class="rsvp-loading-orbit" aria-hidden="true"><span>F <i>&amp;</i> O</span></div>
+      <p class="eyebrow light">MENGIRIM RSVP</p>
+      <h2 id="rsvpLoadingTitle">Mohon tunggu sebentar</h2>
+      <p id="rsvpLoadingDescription">Konfirmasi Anda sedang dikirim.</p>
+    </div>
+  </dialog>
+  <button class="music-button" id="musicButton" aria-label="Putar musik" title="Putar musik">
+    <svg class="music-icon music-icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"></path></svg>
+    <svg class="music-icon music-icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM15 5h4v14h-4z"></path></svg>
+  </button>
+  <audio id="bgMusic" loop preload="none" playsinline><source src="assets/Kasih 3.mp3" type="audio/mpeg"></audio>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
