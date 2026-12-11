@@ -10,7 +10,7 @@ window.WEDDING_CONFIG = {
   weddingDateISO: "2026-12-30",
   ceremonyStart: "2026-12-30T10:00:00+07:00",
   ceremonyEnd: "2026-12-30T12:00:00+07:00",
-  receptionStart: "2027-01-02T10:00:00+07:00",
+  receptionStart: "2027-01-02T09:00:00+07:00",
   receptionEnd: "2027-01-02T12:00:00+07:00",
 
   ceremony: {
@@ -23,7 +23,7 @@ window.WEDDING_CONFIG = {
   reception: {
     title: "Ngunduh Mantu",
     date: "SABTU · 2 JANUARI 2027",
-    time: "10.00 WIB",
+    time: "09.00 WIB",
     venue: "Graha Manunggal Karya Desa Tlobong",
     address: "Jl. Raya Delanggu - Juwiring, Saidan, Tlobong, Kec. Delanggu, Kabupaten Klaten, Jawa Tengah 57471",
     mapsUrl: "https://maps.app.goo.gl/ipfnK2EgLfQGPkme9?g_st=iw"
